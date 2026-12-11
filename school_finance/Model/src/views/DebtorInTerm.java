@@ -8,6 +8,7 @@ import registration.data.Organization;
 import registration.data.Registration;
 import registration.data.Student;
 import registration.data.Term;
+import registration.data.StudentStatus;
 
 public class DebtorInTerm {
     Student student ;
@@ -18,6 +19,7 @@ public class DebtorInTerm {
     Level level;
     Organization organization;
     BigDecimal debitAllTermsValue;
+    StudentStatus studentStatus;
     public DebtorInTerm() {
         super();
     }
@@ -84,5 +86,13 @@ public class DebtorInTerm {
 
     public BigDecimal getDebitAllTermsValue() {
         return debitAllTermsValue;
+    }
+
+    public void setStudentStatus(StudentStatus studentStatus) {
+        this.studentStatus = studentStatus;
+    }
+
+    public StudentStatus getStudentStatus() {
+        return studentStatus;
     }
 }

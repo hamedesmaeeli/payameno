@@ -22,6 +22,9 @@
   <AccessorAttribute id="organization" IsCollection="false"
                      BeanClass="registration.data.Organization"
                      CollectionBeanClass="UpdateableSingleValue"/>
+  <AccessorAttribute id="studentStatus" IsCollection="false"
+                     BeanClass="registration.data.StudentStatus"
+                     CollectionBeanClass="UpdateableSingleValue"/>
   <ConstructorMethod IsCollection="true" Type="views.DebtorInTerm"
                      BeanClass="views.DebtorInTerm" id="DebtorInTerm"/>
 </JavaBean>

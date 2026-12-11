@@ -117,6 +117,20 @@
                      id="c16">
             <af:outputText value="#{row.debitAllTermsValue}" id="ot16"/>
           </af:column>
+          <af:column sortProperty="name" sortable="false"
+                     headerText="وضعیت"
+                     id="c17">
+            <af:outputText value="#{row.studentStatus.bindings.name.inputValue}"
+                           id="ot17"/>
+          </af:column>
+          <af:column sortProperty="dateOfBirth" sortable="false"
+                     headerText="تاریخ تولد"
+                     id="c18">
+            <af:outputText value="#{row.student.bindings.dateOfBirth.inputValue}"
+                           id="ot18">
+              <af:convertDateTime pattern="#{bindings.debtorInCurrentTermList.hints.student.dateOfBirth.format}"/>
+            </af:outputText>
+          </af:column>
         </af:table>
       </af:panelCollection>
     </f:facet>

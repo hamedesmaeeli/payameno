@@ -31,6 +31,7 @@
           <Item Value="level"/>
           <Item Value="organization"/>
           <Item Value="registration"/>
+          <Item Value="studentStatus"/>
         </Accessors>
       </nodeDefinition>
       <nodeDefinition DefName="registration.data.Student"
@@ -102,6 +103,13 @@
           <Item Value="offComment"/>
           <Item Value="currentAccounting"/>
           <Item Value="totalPayments"/>
+        </AttrNames>
+      </nodeDefinition>
+      <nodeDefinition DefName="registration.data.StudentStatus"
+                      Name="debtorInCurrentTermList0">
+        <AttrNames>
+          <Item Value="statusId"/>
+          <Item Value="name"/>
         </AttrNames>
       </nodeDefinition>
     </tree>

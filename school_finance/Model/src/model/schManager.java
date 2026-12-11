@@ -104,6 +104,7 @@ public class schManager {
             debitorInTerm.setOrganization(registeredStudents.get(i).getOrganization());
             debitorInTerm.setDebitValue( rm.getStudentAccoutingInRegistration(registration));
             debitorInTerm.setDebitAllTermsValue(this.getStudentCurrentAccounting(registeredStudents.get(i)));
+            debitorInTerm.setStudentStatus(registeredStudents.get(i).getStudentStatus());
             //if(debitorInTerm.getDebitValue().compareTo(new BigDecimal(0))!= 0)
             //{
                 debitorsInTerm.add(debitorInTerm);

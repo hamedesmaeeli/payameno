@@ -2,7 +2,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="registration_contract" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="27fe6b32-ebdc-4237-abae-706f2ad8cae1">
 	<property name="ireport.zoom" value="1.5"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="40"/>
+	<property name="ireport.y" value="746"/>
 	<style name="table">
 		<box>
 			<pen lineWidth="1.0" lineColor="#000000"/>
@@ -29,27 +29,47 @@
 		</parameter>
 		<queryString>
 			<![CDATA[SELECT
-     reg_all_pays.`amount_v` AS reg_all_pays_amount_v,
-     reg_all_pays.`date_v` AS reg_all_pays_date_v,
-     reg_all_pays.`reg_id_v` AS reg_all_pays_reg_id_v,
-     reg_all_pays.`bank_v` AS reg_all_pays_bank_v,
-     reg_all_pays.`check_status_name` AS reg_all_pays_check_status_name,
-     reg_all_pays.`fish_number` AS reg_all_pays_fish_number,
-     reg_all_pays.`check_date` AS reg_all_pays_check_date,
-     reg_all_pays.`pay_type_name` AS reg_all_pays_pay_type_name
+     reg_reg_payment.`id` AS reg_reg_payment_id,
+     reg_reg_payment.`create_date` AS reg_reg_payment_create_date,
+     reg_reg_payment.`reg_id` AS reg_reg_payment_reg_id,
+     reg_reg_payment.`finance_id` AS reg_reg_payment_finance_id,
+     reg_reg_payment.`next_payment` AS reg_reg_payment_next_payment,
+     finance_receive_payment.`id` AS finance_receive_payment_id,
+     finance_receive_payment.`event_date` AS finance_receive_payment_event_date,
+     finance_receive_payment.`amount` AS finance_receive_payment_amount,
+     finance_receive_payment.`account_bank_id` AS finance_receive_payment_account_bank_id,
+     finance_receive_payment.`receive_pay_type_id` AS finance_receive_payment_receive_pay_type_id,
+     finance_receive_payment.`description` AS finance_receive_payment_description,
+     finance_receive_payment.`code` AS finance_receive_payment_code,
+     finance_receive_pay_type.`name` AS finance_receive_pay_type_name,
+     finance_account_bank.`name` AS finance_account_bank_name,
+     finance_account_bank.`bank_id` AS finance_account_bank_bank_id,
+     finance_account_bank.`first_amount` AS finance_account_bank_first_amount,
+     finance_account_bank.`is_cash` AS finance_account_bank_is_cash
 FROM
-     `reg_all_pays` reg_all_pays
+     `finance_receive_payment` finance_receive_payment INNER JOIN `reg_reg_payment` reg_reg_payment ON finance_receive_payment.`id` = reg_reg_payment.`finance_id`
+     INNER JOIN `finance_receive_pay_type` finance_receive_pay_type ON finance_receive_payment.`receive_pay_type_id` = finance_receive_pay_type.`id`
+     INNER JOIN `finance_account_bank` finance_account_bank ON finance_receive_payment.`account_bank_id` = finance_account_bank.`id`
 WHERE
-     reg_all_pays.`reg_id_v` = $P{reg_id}]]>
+     reg_reg_payment.`reg_id` = $P{reg_id}]]>
 		</queryString>
-		<field name="reg_all_pays_amount_v" class="java.lang.Long"/>
-		<field name="reg_all_pays_date_v" class="java.sql.Timestamp"/>
-		<field name="reg_all_pays_reg_id_v" class="java.lang.Long"/>
-		<field name="reg_all_pays_bank_v" class="java.lang.String"/>
-		<field name="reg_all_pays_check_status_name" class="java.lang.String"/>
-		<field name="reg_all_pays_fish_number" class="java.lang.String"/>
-		<field name="reg_all_pays_check_date" class="java.sql.Date"/>
-		<field name="reg_all_pays_pay_type_name" class="java.lang.String"/>
+		<field name="reg_reg_payment_id" class="java.lang.Long"/>
+		<field name="reg_reg_payment_create_date" class="java.sql.Timestamp"/>
+		<field name="reg_reg_payment_reg_id" class="java.lang.Long"/>
+		<field name="reg_reg_payment_finance_id" class="java.lang.Long"/>
+		<field name="reg_reg_payment_next_payment" class="java.sql.Date"/>
+		<field name="finance_receive_payment_id" class="java.lang.Long"/>
+		<field name="finance_receive_payment_event_date" class="java.sql.Timestamp"/>
+		<field name="finance_receive_payment_amount" class="java.lang.Long"/>
+		<field name="finance_receive_payment_account_bank_id" class="java.lang.Long"/>
+		<field name="finance_receive_payment_receive_pay_type_id" class="java.lang.Long"/>
+		<field name="finance_receive_payment_description" class="java.lang.String"/>
+		<field name="finance_receive_payment_code" class="java.lang.String"/>
+		<field name="finance_receive_pay_type_name" class="java.lang.String"/>
+		<field name="finance_account_bank_name" class="java.lang.String"/>
+		<field name="finance_account_bank_bank_id" class="java.lang.Long"/>
+		<field name="finance_account_bank_first_amount" class="java.lang.Long"/>
+		<field name="finance_account_bank_is_cash" class="java.lang.Boolean"/>
 	</subDataset>
 	<parameter name="reg_id" class="java.math.BigDecimal">
 		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
@@ -472,7 +492,7 @@ WHERE
 			<rectangle>
 				<reportElement uuid="488d2d05-5837-461d-a11a-b23cc15d97b3" x="76" y="202" width="100" height="27"/>
 			</rectangle>
-			<textField>
+			<textField pattern="#,##0">
 				<reportElement uuid="1c4c526b-d1de-4a39-9655-65a38b036fbf" x="76" y="202" width="100" height="27"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="B Zar"/>
@@ -655,7 +675,7 @@ WHERE
 				<text><![CDATA[ریال مطابق با جدول زیر می باشد]]></text>
 			</staticText>
 			<componentElement>
-				<reportElement uuid="93738207-b2ac-41d2-bda4-53673fddd56d" key="table" style="table" x="21" y="429" width="529" height="104"/>
+				<reportElement uuid="93738207-b2ac-41d2-bda4-53673fddd56d" key="table" style="table" x="80" y="429" width="447" height="104"/>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="AllSectionsNoDetail">
 					<datasetRun subDataset="Table Dataset 1" uuid="62a0d866-0fe1-4e84-9a75-cd886f295b2e">
 						<datasetParameter name="reg_id">
@@ -675,54 +695,12 @@ WHERE
 						</jr:columnHeader>
 						<jr:columnFooter style="table_CH" height="30" rowSpan="1"/>
 						<jr:detailCell style="table_TD" height="20" rowSpan="1">
-							<textField isBlankWhenNull="true">
-								<reportElement uuid="b141342b-d558-4af2-bf0f-c7434ad18855" x="0" y="0" width="62" height="20"/>
+							<textField>
+								<reportElement uuid="3b241f02-c6ae-41e0-99c8-31b05a7e90fa" x="0" y="0" width="62" height="20"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font fontName="B Zar"/>
 								</textElement>
-								<textFieldExpression><![CDATA[$F{reg_all_pays_pay_type_name}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:column uuid="dd3e58a7-699b-4af0-9ba5-ebc4daf6fba1" width="62">
-						<jr:columnHeader style="table_CH" height="30" rowSpan="1">
-							<staticText>
-								<reportElement uuid="3871799a-2064-423e-9a07-4658cb8f8a15" x="0" y="0" width="62" height="30"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font fontName="B Zar" isBold="true"/>
-								</textElement>
-								<text><![CDATA[تاریخ چک]]></text>
-							</staticText>
-						</jr:columnHeader>
-						<jr:columnFooter style="table_CH" height="30" rowSpan="1"/>
-						<jr:detailCell style="table_TD" height="20" rowSpan="1">
-							<textField isBlankWhenNull="true">
-								<reportElement uuid="f4f11b8e-e4d2-49c7-bfbd-ee15f78d71b6" x="0" y="0" width="61" height="19"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font fontName="B Zar"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{reg_all_pays_check_date}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:column uuid="b7963355-964a-440d-97c1-e8027dd0b729" width="87">
-						<jr:columnHeader style="table_CH" height="30" rowSpan="1">
-							<staticText>
-								<reportElement uuid="09ebfb41-f373-450b-b0ca-7341a519f367" x="0" y="0" width="87" height="30"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font fontName="B Zar" isBold="true"/>
-								</textElement>
-								<text><![CDATA[وضعیت چک]]></text>
-							</staticText>
-						</jr:columnHeader>
-						<jr:columnFooter style="table_CH" height="30" rowSpan="1"/>
-						<jr:detailCell style="table_TD" height="20" rowSpan="1">
-							<textField isBlankWhenNull="true">
-								<reportElement uuid="3ccf9fcb-6ec7-4c49-956d-ede5d79cf947" x="0" y="0" width="87" height="18"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font fontName="B Zar"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{reg_all_pays_check_status_name}]]></textFieldExpression>
+								<textFieldExpression><![CDATA[$F{finance_receive_pay_type_name}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
@@ -743,7 +721,7 @@ WHERE
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font fontName="B Zar"/>
 								</textElement>
-								<textFieldExpression><![CDATA[$F{reg_all_pays_bank_v}]]></textFieldExpression>
+								<textFieldExpression><![CDATA[$F{finance_account_bank_name}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
@@ -764,7 +742,7 @@ WHERE
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font fontName="B Zar"/>
 								</textElement>
-								<textFieldExpression><![CDATA[$F{reg_all_pays_fish_number}]]></textFieldExpression>
+								<textFieldExpression><![CDATA[$F{finance_receive_payment_code}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
@@ -785,7 +763,7 @@ WHERE
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font fontName="B Zar"/>
 								</textElement>
-								<textFieldExpression><![CDATA[$F{reg_all_pays_amount_v}]]></textFieldExpression>
+								<textFieldExpression><![CDATA[$F{finance_receive_payment_amount}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
@@ -806,7 +784,7 @@ WHERE
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font fontName="B Zar"/>
 								</textElement>
-								<textFieldExpression><![CDATA[new  org.basa.tejarat.ftms.core.datatime.IranianDate($F{reg_all_pays_date_v}).getIranianDate()]]></textFieldExpression>
+								<textFieldExpression><![CDATA[new  org.basa.tejarat.ftms.core.datatime.IranianDate($F{reg_reg_payment_create_date}).getIranianDate()]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
