@@ -107,7 +107,12 @@
       <af:panelBox text="منو" id="pb3">
         <f:facet name="toolbar"/>
         <af:commandLink text="back" id="cl1" action="back"/>
-        <af:commandLink text="لیست دروس" id="cl2"/>
+        <af:spacer width="10" height="10" id="s1"/>
+        <af:commandLink text="پرینت لیست دانش آموزان" id="cl2">
+          <af:fileDownloadActionListener contentType="pdf"
+                                         filename="Student_list_exam.pdf"
+                                         method="#{pageFlowScope.courseBean.printStudentsInExamTime}"/>
+        </af:commandLink>
       </af:panelBox>
     </f:facet>
     <f:facet name="end"/>

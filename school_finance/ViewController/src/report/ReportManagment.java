@@ -234,4 +234,23 @@ public class ReportManagment {
         }
         return url;
     }
+    public String runReportStudentsInExam(BigDecimal examId)
+    {
+        System.out.println("print for examId "+examId); 
+       Hashtable ht = new Hashtable();
+        if(examId!=null)
+          ht.put("reg_exam_time_ID",examId); 
+           
+       String url = null; 
+        try {
+
+            System.out.println("getReportFilePath() === "+ getReportFilePath());
+            url = reportBuilder.getReport(getJasperIS("studentsInExamsReport.jasper"),ht,reportBuilder.PDF);
+            url = getURL() + url;
+            System.out.println("Students in Exam "+url);
+        } catch (ReportException e) {
+            e.printStackTrace();
+        }
+        return url;
+    }
 }

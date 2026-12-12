@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="StudentsInExamsReport" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="27ef5e88-3a83-4a11-9292-034c013f9652">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="ReportDefault" isDefault="true"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#E8EEF5">
+		<box>
+			<pen lineWidth="0.6" lineColor="#8A98A6"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#D6E4F0">
+		<box>
+			<pen lineWidth="0.6" lineColor="#8A98A6"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.6" lineColor="#8A98A6"/>
+		</box>
+	</style>
+	<subDataset name="StudentList" uuid="14a627a7-92f3-4102-b901-c44fffb5346f">
+		<parameter name="course_id" class="java.lang.Long"/>
+		<parameter name="level_ID" class="java.lang.Long">
+			<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+		</parameter>
+		<queryString>
+			<![CDATA[SELECT
+     reg_registerd_course_view.`reg_id` AS reg_registerd_course_view_reg_id,
+     reg_registerd_course_view.`reg_date` AS reg_registerd_course_view_reg_date,
+     reg_registerd_course_view.`st_id` AS reg_registerd_course_view_st_id,
+     reg_registerd_course_view.`field_id` AS reg_registerd_course_view_field_id,
+     reg_registerd_course_view.`term_id` AS reg_registerd_course_view_term_id,
+     reg_registerd_course_view.`level_id` AS reg_registerd_course_view_level_id,
+     reg_registerd_course_view.`theory_units` AS reg_registerd_course_view_theory_units,
+     reg_registerd_course_view.`actional_units` AS reg_registerd_course_view_actional_units,
+     reg_registerd_course_view.`fix_salary` AS reg_registerd_course_view_fix_salary,
+     reg_registerd_course_view.`actional_salary` AS reg_registerd_course_view_actional_salary,
+     reg_registerd_course_view.`theory_salary` AS reg_registerd_course_view_theory_salary,
+     reg_registerd_course_view.`other_salary_comment` AS reg_registerd_course_view_other_salary_comment,
+     reg_registerd_course_view.`other_salary_amount` AS reg_registerd_course_view_other_salary_amount,
+     reg_registerd_course_view.`total_salary` AS reg_registerd_course_view_total_salary,
+     reg_registerd_course_view.`off_amount` AS reg_registerd_course_view_off_amount,
+     reg_registerd_course_view.`off_comment` AS reg_registerd_course_view_off_comment,
+     reg_registerd_course_view.`base_id` AS reg_registerd_course_view_base_id,
+     reg_registerd_course_view.`first_name` AS reg_registerd_course_view_first_name,
+     reg_registerd_course_view.`famili` AS reg_registerd_course_view_famili,
+     reg_registerd_course_view.`national_code` AS reg_registerd_course_view_national_code,
+     reg_registerd_course_view.`father_name` AS reg_registerd_course_view_father_name,
+     reg_registerd_course_view.`date_of_birth` AS reg_registerd_course_view_date_of_birth,
+     reg_registerd_course_view.`st_description` AS reg_registerd_course_view_st_description,
+     reg_registerd_course_view.`status_id` AS reg_registerd_course_view_status_id,
+     reg_registerd_course_view.`org_unit_id` AS reg_registerd_course_view_org_unit_id,
+     reg_registerd_course_view.`created_date` AS reg_registerd_course_view_created_date,
+     reg_registerd_course_view.`last_modified` AS reg_registerd_course_view_last_modified,
+     reg_registerd_course_view.`address` AS reg_registerd_course_view_address,
+     reg_registerd_course_view.`mobile` AS reg_registerd_course_view_mobile,
+     reg_registerd_course_view.`archive_code` AS reg_registerd_course_view_archive_code,
+     reg_registerd_course_view.`pish_madrak` AS reg_registerd_course_view_pish_madrak,
+     reg_registerd_course_view.`diplom_madrak` AS reg_registerd_course_view_diplom_madrak,
+     reg_registerd_course_view.`course_id` AS reg_registerd_course_view_course_id,
+     reg_registerd_course_view.`course_code` AS reg_registerd_course_view_course_code,
+     reg_registerd_course_view.`course_name` AS reg_registerd_course_view_course_name,
+     reg_registerd_course_view.`course_unit` AS reg_registerd_course_view_course_unit,
+     reg_registerd_course_view.`course_is_final` AS reg_registerd_course_view_course_is_final,
+     reg_registerd_course_view.`course_dispaly_name` AS reg_registerd_course_view_course_dispaly_name,
+     reg_registerd_course_view.`course_description` AS reg_registerd_course_view_course_description,
+     reg_student_image.`st_code` AS reg_student_image_st_code,
+     reg_student_image.`st_image` AS reg_student_image_st_image
+FROM
+     `reg_student_image` reg_student_image RIGHT OUTER JOIN `reg_registerd_course_view` reg_registerd_course_view ON reg_student_image.`st_code` = reg_registerd_course_view.`st_id`
+WHERE
+     reg_registerd_course_view.`course_id` = $P{course_id}
+     and reg_registerd_course_view.`level_id` = $P{level_ID}
+order by  reg_registerd_course_view.`famili`]]>
+		</queryString>
+		<field name="reg_registerd_course_view_reg_id" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_reg_date" class="java.sql.Timestamp"/>
+		<field name="reg_registerd_course_view_st_id" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_field_id" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_term_id" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_level_id" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_theory_units" class="java.lang.Double"/>
+		<field name="reg_registerd_course_view_actional_units" class="java.lang.Integer"/>
+		<field name="reg_registerd_course_view_fix_salary" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_actional_salary" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_theory_salary" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_other_salary_comment" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_other_salary_amount" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_total_salary" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_off_amount" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_off_comment" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_base_id" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_first_name" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_famili" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_national_code" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_father_name" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_date_of_birth" class="java.sql.Date"/>
+		<field name="reg_registerd_course_view_st_description" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_status_id" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_org_unit_id" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_created_date" class="java.sql.Timestamp"/>
+		<field name="reg_registerd_course_view_last_modified" class="java.sql.Timestamp"/>
+		<field name="reg_registerd_course_view_address" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_mobile" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_archive_code" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_pish_madrak" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_diplom_madrak" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_course_id" class="java.lang.Long"/>
+		<field name="reg_registerd_course_view_course_code" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_course_name" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_course_unit" class="java.lang.Integer"/>
+		<field name="reg_registerd_course_view_course_is_final" class="java.lang.Boolean"/>
+		<field name="reg_registerd_course_view_course_dispaly_name" class="java.lang.String"/>
+		<field name="reg_registerd_course_view_course_description" class="java.lang.String"/>
+		<field name="reg_student_image_st_code" class="java.lang.Long"/>
+		<field name="reg_student_image_st_image" class="java.io.InputStream"/>
+	</subDataset>
+	<parameter name="reg_exam_time_ID" class="java.math.BigDecimal">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+     reg_exam_time.`ID` AS reg_exam_time_ID,
+     reg_exam_time.`term_id` AS reg_exam_time_term_id,
+     reg_exam_time.`exam_date` AS reg_exam_time_exam_date,
+     reg_exam_time.`hour` AS reg_exam_time_hour,
+     reg_exam_time.`level_id` AS reg_exam_time_level_id,
+     reg_term.`id` AS reg_term_id,
+     reg_term.`name` AS reg_term_name,
+     reg_level_A.`id` AS reg_level_A_id,
+     reg_level_A.`name` AS reg_level_A_name,
+     reg_level_A.`code` AS reg_level_A_code,
+     reg_exam_course.`Id` AS reg_exam_course_Id,
+     reg_exam_course.`exam_time_id` AS reg_exam_course_exam_time_id,
+     reg_exam_course.`course_id` AS reg_exam_course_course_id,
+     reg_course.`ID` AS reg_course_ID,
+     reg_course.`code` AS reg_course_code,
+     reg_course.`name` AS reg_course_name,
+     reg_course.`unit` AS reg_course_unit,
+     reg_course.`is_final` AS reg_course_is_final,
+     reg_course.`display_name` AS reg_course_display_name,
+     reg_course.`description` AS reg_course_description,
+     reg_course.`has_online` AS reg_course_has_online,
+     reg_course.`present_code` AS reg_course_present_code
+FROM
+     `reg_term` reg_term INNER JOIN `reg_exam_time` reg_exam_time ON reg_term.`id` = reg_exam_time.`term_id`
+     INNER JOIN `reg_level` reg_level_A ON reg_exam_time.`level_id` = reg_level_A.`id`
+     INNER JOIN `reg_exam_course` reg_exam_course ON reg_exam_time.`ID` = reg_exam_course.`exam_time_id`
+     INNER JOIN `reg_course` reg_course ON reg_exam_course.`course_id` = reg_course.`ID`
+where reg_exam_time.`ID` =$P{reg_exam_time_ID}]]>
+	</queryString>
+	<field name="reg_exam_time_ID" class="java.lang.Long"/>
+	<field name="reg_exam_time_term_id" class="java.lang.Long"/>
+	<field name="reg_exam_time_exam_date" class="java.sql.Timestamp"/>
+	<field name="reg_exam_time_hour" class="java.lang.String"/>
+	<field name="reg_exam_time_level_id" class="java.lang.Long"/>
+	<field name="reg_term_id" class="java.lang.Long"/>
+	<field name="reg_term_name" class="java.lang.String"/>
+	<field name="reg_level_A_id" class="java.lang.Long"/>
+	<field name="reg_level_A_name" class="java.lang.String"/>
+	<field name="reg_level_A_code" class="java.lang.String"/>
+	<field name="reg_exam_course_Id" class="java.lang.Long"/>
+	<field name="reg_exam_course_exam_time_id" class="java.lang.Long"/>
+	<field name="reg_exam_course_course_id" class="java.lang.Long"/>
+	<field name="reg_course_ID" class="java.math.BigDecimal"/>
+	<field name="reg_course_code" class="java.lang.String"/>
+	<field name="reg_course_name" class="java.lang.String"/>
+	<field name="reg_course_unit" class="java.lang.Integer"/>
+	<field name="reg_course_is_final" class="java.lang.Boolean"/>
+	<field name="reg_course_display_name" class="java.lang.String"/>
+	<field name="reg_course_description" class="java.lang.String"/>
+	<field name="reg_course_has_online" class="java.lang.Boolean"/>
+	<field name="reg_course_present_code" class="java.lang.String"/>
+	<group name="CourseGroup" isStartNewPage="true" isResetPageNumber="true">
+		<groupExpression><![CDATA[$F{reg_exam_course_course_id}]]></groupExpression>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="196" splitType="Stretch">
+			<componentElement>
+				<reportElement uuid="0391a416-1b00-475c-808a-9c4b778fef74" key="table" style="table" x="2" y="58" width="551" height="133"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="StudentList" uuid="9328c4b7-8d52-4c93-926b-c818554de67e">
+						<datasetParameter name="course_id">
+							<datasetParameterExpression><![CDATA[$F{reg_exam_course_course_id}]]></datasetParameterExpression>
+						</datasetParameter>
+						<datasetParameter name="level_ID">
+							<datasetParameterExpression><![CDATA[$F{reg_exam_time_level_id}]]></datasetParameterExpression>
+						</datasetParameter>
+						<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+					</datasetRun>
+					<jr:column uuid="7f1a9e49-0b57-4ee4-b380-e6f880e91e44" width="55">
+						<jr:columnHeader style="table_CH" height="32" rowSpan="1">
+							<staticText>
+								<reportElement uuid="62b14e9d-95c6-41c6-a0bf-e7d2c6af470b" x="0" y="0" width="55" height="32"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<text><![CDATA[عکس]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table_CH" height="1" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="48" rowSpan="1">
+							<image scaleImage="RetainShape" hAlign="Center" vAlign="Middle">
+								<reportElement uuid="aeca320f-18a6-41f9-9243-4e74b398b571" x="2" y="2" width="51" height="44"/>
+								<imageExpression><![CDATA[$F{reg_student_image_st_image}]]></imageExpression>
+							</image>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column uuid="de0fa75a-aecf-4465-b60a-7070a91293ee" width="30">
+						<jr:columnHeader style="table_CH" height="32" rowSpan="1">
+							<staticText>
+								<reportElement uuid="13650c2f-14da-4269-bb5a-12478896014e" x="0" y="0" width="30" height="32"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<text><![CDATA[ردیف]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table_CH" height="1" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="48" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="5793064a-3b0b-4f7f-ac4d-c254138fe093" x="2" y="1" width="26" height="34"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column uuid="91baa3aa-0e33-4a1a-8f94-f3ae589dec70" width="85">
+						<jr:columnHeader style="table_CH" height="32" rowSpan="1">
+							<staticText>
+								<reportElement uuid="3b3496e5-bd72-47bd-8850-c8f2dadcf27f" x="0" y="0" width="85" height="32"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<text><![CDATA[نام]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table_CH" height="1" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="48" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="e5170aed-444e-48a1-85fa-ae5fd0a47ed0" x="2" y="1" width="81" height="34"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{reg_registerd_course_view_first_name}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column uuid="ae1e87bc-8cc7-497f-b170-7410bd410026" width="105">
+						<jr:columnHeader style="table_CH" height="32" rowSpan="1">
+							<staticText>
+								<reportElement uuid="bb8cf151-269f-4b5b-897e-187c723a7f8a" x="0" y="0" width="105" height="32"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<text><![CDATA[نام خانوادگی]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table_CH" height="1" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="48" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="14c6a542-f8a2-48e4-9f97-2e8035c4c718" x="2" y="1" width="101" height="34"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{reg_registerd_course_view_famili}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column uuid="373bcd98-2a52-45e7-8f03-c5544734b0e7" width="85">
+						<jr:columnHeader style="table_CH" height="32" rowSpan="1">
+							<staticText>
+								<reportElement uuid="05a06d56-003a-43d0-90ea-7157ca269181" x="0" y="0" width="85" height="32"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<text><![CDATA[نام پدر]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table_CH" height="1" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="48" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="1bd494c4-3ee3-47fc-b8f6-eed2e7fb47d9" x="2" y="1" width="81" height="34"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{reg_registerd_course_view_father_name}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column uuid="760714e6-c2ee-4e16-bdbd-5397b416d4c5" width="95">
+						<jr:columnHeader style="table_CH" height="32" rowSpan="1">
+							<staticText>
+								<reportElement uuid="0c1b63ab-4b00-48ba-a412-e1863e61e20f" x="0" y="0" width="95" height="32"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<text><![CDATA[کد دانش آموزی]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table_CH" height="1" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="48" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="617ad696-2e87-4f65-8357-4c8ef4e7b8ff" x="2" y="1" width="91" height="34"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{reg_registerd_course_view_st_id}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column uuid="0c0b510e-e6dd-43f7-8138-4067edce8e06" width="96">
+						<jr:columnHeader style="table_CH" height="32" rowSpan="1">
+							<staticText>
+								<reportElement uuid="ccc8444d-6d6f-4b1a-b86a-4edfb48cba8f" x="0" y="0" width="96" height="32"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<text><![CDATA[محل امضا]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table_CH" height="1" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="48" rowSpan="1"/>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<textField>
+				<reportElement uuid="642ca1a3-3bee-401b-a5f5-b32951d28764" x="0" y="0" width="275" height="24"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="B Zar"/>
+				</textElement>
+				<textFieldExpression><![CDATA["نام درس: " + $F{reg_course_display_name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="fa62c23b-d4f6-4c66-a8bb-4f94ca281e88" x="277" y="0" width="275" height="24"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="B Zar"/>
+				</textElement>
+				<textFieldExpression><![CDATA["کد درس: " + $F{reg_course_code}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="ad0d7b3a-9a25-46d5-9811-615641b6d51c" x="0" y="27" width="275" height="24"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="B Zar"/>
+				</textElement>
+				<textFieldExpression><![CDATA["تاریخ امتحان: " + new  org.basa.tejarat.ftms.core.datatime.IranianDate($F{reg_exam_time_exam_date}).getIranianDate()]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="ada8aded-49e8-40e4-a053-7bd5fed6dd9c" x="277" y="27" width="275" height="24"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="B Zar"/>
+				</textElement>
+				<textFieldExpression><![CDATA["ساعت امتحان: " + $F{reg_exam_time_hour}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="30" splitType="Stretch">
+			<textField>
+				<reportElement uuid="7d0a8d8e-5a3e-4fd8-9f61-7c9d40ac0004" x="215" y="5" width="125" height="20"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="B Zar"/>
+				</textElement>
+				<textFieldExpression><![CDATA["صفحه " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

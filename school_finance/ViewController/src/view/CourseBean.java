@@ -988,8 +988,34 @@ public class CourseBean {
             Utility.showFacesMessage("please select a Level",FacesMessage.SEVERITY_INFO  );
         }
         
-        
     
         
+    }
+
+    public void printStudentsInExamTime(FacesContext facesContext,
+                                        OutputStream outputStream) {
+        // Add event code here...
+        ReportManagment rm = new ReportManagment();
+        String prtinUrl= rm.runReportStudentsInExam(this.selectedExamTime.getExamTimeId());
+        System.out.println("print url" + prtinUrl);
+        URL url;
+                   InputStream is;
+                   try {
+                       url = new URL(prtinUrl);
+                       is = url.openStream();
+                       
+                       // initialize  
+                       byte[] buffer = new byte[4096]; // tweaking this number may increase performance  
+                       int len;  
+                       while ((len = is.read(buffer)) != -1)  
+                       {  
+                           outputStream.write(buffer, 0, len);  
+                       }  
+                       is.close();  
+                   } catch (FileNotFoundException e) {
+                       e.printStackTrace();
+                   } catch (IOException e) {
+                       e.printStackTrace();
+                   } 
     }
 }
