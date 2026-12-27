@@ -239,28 +239,7 @@ where reg_exam_time.`ID` =$P{reg_exam_time_ID}]]>
 					<jr:column uuid="91baa3aa-0e33-4a1a-8f94-f3ae589dec70" width="85">
 						<jr:columnHeader style="table_CH" height="32" rowSpan="1">
 							<staticText>
-								<reportElement uuid="3b3496e5-bd72-47bd-8850-c8f2dadcf27f" x="0" y="0" width="85" height="32"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font fontName="B Zar"/>
-								</textElement>
-								<text><![CDATA[نام]]></text>
-							</staticText>
-						</jr:columnHeader>
-						<jr:columnFooter style="table_CH" height="1" rowSpan="1"/>
-						<jr:detailCell style="table_TD" height="48" rowSpan="1">
-							<textField isStretchWithOverflow="true">
-								<reportElement uuid="e5170aed-444e-48a1-85fa-ae5fd0a47ed0" x="2" y="1" width="81" height="34"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font fontName="B Zar"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{reg_registerd_course_view_first_name}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:column uuid="ae1e87bc-8cc7-497f-b170-7410bd410026" width="105">
-						<jr:columnHeader style="table_CH" height="32" rowSpan="1">
-							<staticText>
-								<reportElement uuid="bb8cf151-269f-4b5b-897e-187c723a7f8a" x="0" y="0" width="105" height="32"/>
+								<reportElement uuid="bb8cf151-269f-4b5b-897e-187c723a7f8a" x="0" y="0" width="85" height="32"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font fontName="B Zar"/>
 								</textElement>
@@ -270,11 +249,32 @@ where reg_exam_time.`ID` =$P{reg_exam_time_ID}]]>
 						<jr:columnFooter style="table_CH" height="1" rowSpan="1"/>
 						<jr:detailCell style="table_TD" height="48" rowSpan="1">
 							<textField isStretchWithOverflow="true">
-								<reportElement uuid="14c6a542-f8a2-48e4-9f97-2e8035c4c718" x="2" y="1" width="101" height="34"/>
+								<reportElement uuid="14c6a542-f8a2-48e4-9f97-2e8035c4c718" x="0" y="0" width="85" height="48"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font fontName="B Zar"/>
 								</textElement>
 								<textFieldExpression><![CDATA[$F{reg_registerd_course_view_famili}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column uuid="ae1e87bc-8cc7-497f-b170-7410bd410026" width="105">
+						<jr:columnHeader style="table_CH" height="32" rowSpan="1">
+							<staticText>
+								<reportElement uuid="3b3496e5-bd72-47bd-8850-c8f2dadcf27f" x="0" y="0" width="105" height="32"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<text><![CDATA[نام]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:columnFooter style="table_CH" height="1" rowSpan="1"/>
+						<jr:detailCell style="table_TD" height="48" rowSpan="1">
+							<textField isStretchWithOverflow="true">
+								<reportElement uuid="e5170aed-444e-48a1-85fa-ae5fd0a47ed0" x="0" y="0" width="105" height="48"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font fontName="B Zar"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{reg_registerd_course_view_first_name}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
